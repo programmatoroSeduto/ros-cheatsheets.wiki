@@ -283,9 +283,27 @@ vedi tag `<arg>` nella wiki → [roslaunch/XML/arg - ROS Wiki](http://wiki.ros.o
 
 ### Include
 
+📎 to know more, see [this page](http://wiki.ros.org/roslaunch/XML/include)
+
 ```xml
 <include file="$(pkg your_pkg)/launch/mylaunchfile.launch" />
 ```
+
+a more interesting example of include statement. 
+
+```xml
+  <include file="your/launch/file.launch">
+    <!-- you can define here your args to pass to the launch file -->
+    <!-- <arg name="..." value="..."/> -->
+   
+    <!-- also environment vars can be given here -->
+    <!-- <env name="..." value="..."/> -->
+  </include>
+```
+
+Other options for this tag:
+
+- `ns="your_group_namespace"` : group the nodes inside a given namespace
 
 # 📚 Parameter server da launch file
 
