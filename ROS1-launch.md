@@ -310,3 +310,17 @@ vedi wiki → [roslaunch/XML - ROS Wiki](http://wiki.ros.org/roslaunch/XML#Setti
 
 </launch>
 ```
+
+# Namespaces
+
+Groups and Namespaces give you the possibility of launching multiple instances of the same node working with different topics. 
+
+## nodes under a given namespace
+
+```xml
+<arg name="nsp" default="my_namespace" />
+
+<group ns="$(arg nsp)" >
+    <!-- launch a bunch of nodes as usual (or, better, include a launch file) -->
+</group>
+```
