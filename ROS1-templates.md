@@ -19,6 +19,7 @@ This pattern also contains some macros to speed up the logging on the console. I
 ```cpp
 
 #include "ros/ros.h"
+#include <signal.h>
 
 #define NODE_NAME ???
 #define N_LOOPS_PER_SEC 1
@@ -31,10 +32,19 @@ This pattern also contains some macros to speed up the logging on the console. I
 
 
 
+void shut_msg( )
+{
+	TLOG( "stopping... " );
+	ros::shutdown( );
+}
+
+
+
 int main( int argc, char* argv[] )
 {
-	ros::init( argc, argv, NODE_NAME );
+	ros::init( argc, argv, NODE_NAME, ros::init_options::NoSigintHandler );
 	ros::NodeHandle nh;
+	signal(SIGINT, shut_msg);
 	
 	TLOG( "starting ... " );
 	
@@ -59,8 +69,6 @@ int main( int argc, char* argv[] )
 		freq.sleep( );
 	}
 	*/
-	
-	TLOG( "stopping ..." );
 	
 	return 0;
 }
