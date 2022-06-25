@@ -2,7 +2,7 @@
 
 ⚠️ Italian version, not yet reviewed ⚠️ 
 
-🔗 [original on Notion](https://substantial-quiver-2d2.notion.site/ros-launch-cheatsheet-8c214f4f89744063a11d3ed4da73788d)
+🔗 [original on Notion](https://substantial-quiver-2d2.notion.site/ros-launch-cheatsheet-8c214f4f89744063a11d3ed4da73788d) (not up to date)
 
 🔗 vedi pagina wiki sul package `roslaunch`→ [roslaunch - ROS Wiki](http://wiki.ros.org/roslaunch/)
 
@@ -162,6 +162,7 @@ $(find pkg)
 
 <!-- usa un parametro specificato in un precedente 'arg' -->
 <!-- <param name="my_foo" value="value_of_my_foo" /> -->
+<!-- <arg name="my_foo" default="value_of_my_foo" />
 <param name="foo" value="$(arg my_foo)" />
 ```
 
