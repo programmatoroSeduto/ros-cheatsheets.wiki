@@ -20,7 +20,7 @@ Here's the roadmap of the project. The aim is to collect here a clear and quick 
 - [ ] ROS1 catkin_make and CMake files, how to add libraries and dependencies, common dependencies
 - [ ] ROS1 bash scripting and ROS specific commands (at least the most useful ones)
 - [ ] ROS1 how to create custom messages and services, standard messages
-- [ ] ROS1 nodes templates
+- [ ] 🔁 ROS1 nodes templates
 - [ ] ROS1 package templates
 - [ ] ROS1 tools, already implemented frameworks
 
