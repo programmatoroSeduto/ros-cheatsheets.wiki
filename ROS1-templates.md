@@ -19,6 +19,7 @@ This pattern also contains some macros to speed up the logging on the console. I
 #include "ros/ros.h"
 
 #define NODE_NAME "NODE_NAME"
+#define N_LOOPS_PER_SEC 1
 
 #define LOGSQUARE( str )  "[" << str << "] "
 #define OUTLABEL          LOGSQUARE( NODE_NAME )
@@ -40,6 +41,22 @@ int main( int argc, char* argv[] )
 	TLOG( "ready" );
 	
 	// TODO the functionality of the node ... 
+
+	/*
+	ros::spin( )
+	*/
+	
+	/*
+	ros::Rate freq( N_LOOPS_PER_SEC );
+	while( ros::ok( ) )
+	{
+		// ... do whatever you want
+		
+		// spin and wait
+		ros::spin_once( );
+		freq.sleep( );
+	}
+	*/
 	
 	TLOG( "stopping ..." );
 	
