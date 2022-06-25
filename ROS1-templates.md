@@ -1,3 +1,5 @@
+⚠️ first draft ⚠️ 
+
 # ROS1 Templates
 
 If you have to quickly set up a node, and you don't want to waste your time in writing "init_node" then "spin" then "main" then ... here are some ready-to-use snippets.
