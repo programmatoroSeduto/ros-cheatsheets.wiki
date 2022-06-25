@@ -23,8 +23,8 @@ This pattern also contains some macros to speed up the logging on the console. I
 #define LOGSQUARE( str )  "[" << str << "] "
 #define OUTLABEL          LOGSQUARE( NODE_NAME )
 #define TLOG( msg )       ROS_INFO_STREAM( OUTLABEL << msg )
-#define TWARN( msg )      ROS_WARN_STREAM( "WARNING: " << msg )
-#define TERR( msg )       ROS_WARN_STREAM( "ERROR: " << msg )
+#define TWARN( msg )      ROS_WARN_STREAM( OUTLABEL << "WARNING: " << msg )
+#define TERR( msg )       ROS_WARN_STREAM( OUTLABEL << "ERROR: " << msg )
 
 
 
