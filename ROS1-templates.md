@@ -256,3 +256,6 @@ if __name__ == "__main__":
 
 ```
 
+# 📋 Useful Links
+
+- Further info about [Init and Shutdown C++ nodes](http://wiki.ros.org/roscpp/Overview/Initialization%20and%20Shutdown)
