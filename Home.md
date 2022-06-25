@@ -39,7 +39,7 @@ Here's the roadmap of the project. The aim is to collect here a clear and quick 
 ## Others
 
 - [ ] UML notations
-- [ ] code documentation using Doxygen and Sphynx
+- [ ] code documentation using Doxygen and Sphynx, my readme template for project
 - [ ] Jupyter support
 - [ ] Gazebo and RViz
 - [ ] ROS bridge
