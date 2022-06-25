@@ -188,53 +188,7 @@ int main( int argc, char* argv[] )
 
 ```
 
-# ROSPY node blueprint
-
-```python
-
-import rospy
-
-NODE_NAME = ???
-
-
-class ???:
-	
-	def __init__( ):
-		pass
-	
-	def spin( ):
-		'''The main functionality of the node
-		
-		TODO:
-			implement me!
-		'''
-		pass
-	
-	pass # ...
-
-
-
-def shut_msg( ):
-	rospy.loginfo( f" [{NODE_NAME}] stopping ... " )
-
-
-
-if __name__ == "__main__":
-	rospy.init_node( NODE_NAME )
-	rospy.on_shutdown( shut_msg )
-	
-	rospy.loginfo( f" [{NODE_NAME}] starting ... " )
-	
-	# TODO define here messages and services ...
-	
-	rospy.loginfo( f" [{NODE_NAME}] ready" )
-	
-	# TODO here the main functionality ...
-	
-	( ???( ) ).spin( )
-```
-
-## ROSPY class-node blueprint
+# ROSPY class-node blueprint
 
 ```python
 
