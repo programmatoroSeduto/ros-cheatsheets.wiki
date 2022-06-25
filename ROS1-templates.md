@@ -81,6 +81,7 @@ int main( int argc, char* argv[] )
 ```cpp
 
 #include "ros/ros.h"
+#include <signal.h>
 
 #define NODE_NAME ???
 
@@ -135,9 +136,17 @@ private:
 }
 
 
+void shut_msg( )
+{
+	TLOG( "stopping... " );
+	ros::shutdown( );
+}
+
+
 int main( int argc, char* argv[] )
 {
-	ros::init( argc, argv, NODE_NAME );
+	ros::init( argc, argv, NODE_NAME, ros::init_options::NoSigintHandler );
+	signal( SIGINT, shut_msg );
 	// ros::NodeHandle nh;
 	
 	TLOG( "starting ... " );
@@ -148,8 +157,6 @@ int main( int argc, char* argv[] )
 	
 	// TODO the functionality of the node ... 
 	( ???( ) ).spin( );
-	
-	TLOG( "stopping ..." );
 	
 	return 0;
 }
