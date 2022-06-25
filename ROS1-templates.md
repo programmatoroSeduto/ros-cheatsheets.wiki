@@ -10,8 +10,38 @@ If you have to quickly set up a node, and you don't want to waste your time in w
 
 # ROSCPP node blueprint
 
+This pattern also contains some macros to speed up the logging on the console. I think that logging is a very significant part of the work, extremely helpful for the software debugging for instance. 
+
 ```cpp
 
+#include "ros/ros.h"
+
+#define NODE_NAME "NODE_NAME"
+
+#define LOGSQUARE( str )  "[" << str << "] "
+#define OUTLABEL          LOGSQUARE( NODE_NAME )
+#define TLOG( msg )       ROS_INFO_STREAM( OUTLABEL << msg )
+#define TWARN( msg )      ROS_WARN_STREAM( "WARNING: " << msg )
+#define TERR( msg )       ROS_WARN_STREAM( "ERROR: " << msg )
+
+
+int main( int argc, char* argv[] )
+{
+	ros::init( argc, argv, NODE_NAME );
+	ros::NodeHandle nh;
+	
+	TLOG( "starting ... " );
+	
+	// define here services and topics ...
+	
+	TLOG( "ready" );
+	
+	// the functionality of the node ... 
+	
+	TLOG( "stopping ..." );
+	
+	return 0;
+}
 ```
 
 ## ROSCPP class-node blueprint
