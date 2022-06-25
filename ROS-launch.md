@@ -1,5 +1,7 @@
 # ros launch — cheatsheet
 
+🔗 [original on Notion](https://substantial-quiver-2d2.notion.site/ros-launch-cheatsheet-8c214f4f89744063a11d3ed4da73788d)
+
 🔗 vedi pagina wiki sul package `roslaunch`→ [roslaunch - ROS Wiki](http://wiki.ros.org/roslaunch/)
 
 # In generale
