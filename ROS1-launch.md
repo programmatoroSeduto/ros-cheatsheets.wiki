@@ -40,6 +40,9 @@ per il remapping vedi anche → [Nodes - ROS Wiki](http://wiki.ros.org/Nodes#Rem
 ```bash
 # REMAPPING ARGUMENTS -- SOLO SE IL LAUNC FILE NE SPECIFICA
 arg:=value
+
+# example: remap the 'chatter' topic/service with '/wg/chatter'
+rosrun rospy_tutorials talker chatter:=/wg/chatter
 ```
 
 ## Opzioni del comando `roslaunch`
