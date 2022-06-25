@@ -313,6 +313,8 @@ vedi wiki → [roslaunch/XML - ROS Wiki](http://wiki.ros.org/roslaunch/XML#Setti
 
 # Namespaces
 
+📎for further info about namespaces, see [the official ROS1 Wiki](http://wiki.ros.org/Names)
+
 Groups and Namespaces give you the possibility of launching multiple instances of the same node working with different topics. 
 
 ## nodes under a given namespace
