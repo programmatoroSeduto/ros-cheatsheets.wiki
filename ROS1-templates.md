@@ -25,6 +25,7 @@ This pattern also contains some macros to speed up the logging on the console. I
 #define TERR( msg )       ROS_WARN_STREAM( "ERROR: " << msg )
 
 
+
 int main( int argc, char* argv[] )
 {
 	ros::init( argc, argv, NODE_NAME );
@@ -32,11 +33,11 @@ int main( int argc, char* argv[] )
 	
 	TLOG( "starting ... " );
 	
-	// define here services and topics ...
+	// TODO define here services and topics ...
 	
 	TLOG( "ready" );
 	
-	// the functionality of the node ... 
+	// TODO the functionality of the node ... 
 	
 	TLOG( "stopping ..." );
 	
