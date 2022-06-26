@@ -262,38 +262,68 @@ if( !ros::service::call( SERVICE_SERV, sm ) )
 
 # 💾 ROS1 C++ Parameter Server
 
-## Load data in the parameter server
+🔗 see [the official ROS Wiki](http://wiki.ros.org/Parameter%20Server)
+
+🔗 in particular, see [the C++ interface for ROS parameter server](http://wiki.ros.org/roscpp/Overview/Parameter%20Server)
+
+## SET -- Load data in the parameter server
 
 ```c++
-
+ros::param::set("/global_param", 5);
+ros::param::set("relative_param", "my_string");
+ros::param::set("bool_param", false);
 ```
 
 ### Load data from Bash 
 
-```bash
+🔗 see the [ROSparam command line](http://wiki.ros.org/rosparam)
 
+```bash
+# set one value
+rosparam set parameter_name value
+
+# from file
+rosparam load param-file.yaml
+```
+
+Loading from YAML files the parameters is for sure the most interesting method. Here's a simple example of YAML parameters files, just to appreciate a bit of its syntax:
+
+```yaml
+string: 'foo'
+integer: 1234
+float: 1234.5
+boolean: true
+list: [1.0, mixed list]
+dictionary: {a: b, c: d}
 ```
 
 ### Load data from Launch Files
 
 ```xml
+<!-- one parameter -->
+<param name="somefloat1" value="3.14159" type="double" />
 
+<!-- a YAML file -->
+<param name="configfile" textfile="$(find roslaunch)/example.yaml" />
 ```
 
-## Delete data in the parameter server
+## DEL -- Delete data in the parameter server
 
 ```c++
-
+ros::param::del("my_param");
 ```
 
-## check if data exist
+## CHECK -- check if data exist
 
 ```c++
-
+if( ros::param::has("my_param") )
+{
+    // it exists... yuppie!
+}
 ```
 
-## read data from the parameter server
+## GET -- read data from the parameter server
 
 ```c++
-
+ros::param::get("/global_name", value_reference);
 ```
