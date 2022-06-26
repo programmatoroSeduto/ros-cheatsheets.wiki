@@ -1,8 +1,12 @@
 # Initial Remarks
 
+⚠️ to complete ⚠️ 
+
 - I'm referring especially to the ROS1 simple node pattern, but if you need a class patter for the node, few updates are needed. 
 
 ## Naming Conventions - ROScpp nodes
+
+⚠️ work in progress, see the code ⚠️ 
 
 - a topic name as a macro `TOPIC_???` replacing `???` with the uppercase name of the topic
 - for queue size for one topic, `Q_SZ_???` replacing `???` with the uppercase name of the topic
