@@ -35,7 +35,7 @@ ros::Publisher *pub_top;
 // in the main function ... 
 TLOG( "Creating publisher " << LOGSQUARE( TOPIC_TOP ) << "..." );
 ros::Publisher tpub_top = nh.advertise<pkg::msg>( TOPIC_TOP, Q_SZ_TOP );
-pub_top = &pub_top;
+pub_top = &tpub_top;
 TLOG( "Creating publisher " << LOGSQUARE( TOPIC_TOP ) << "... OK" );
 ```
 
@@ -73,7 +73,7 @@ void cbk_top( const pkg::msg::ConstPtr& pm )
 // in main() define the interface
 TLOG( "subscribing to the topic " << LOGSQUARE( TOPIC_TOP ) << "..." );
 ros::Subscriber tsub_top = nh.subscribe( TOPIC_TOP, Q_SZ_TOP, cbk_top );
-sub_top = &tsup_top;
+sub_top = &tsub_top;
 TLOG( "subscribing to the topic " << LOGSQUARE( TOPIC_TOP ) << "... OK" );
 ```
 
@@ -84,7 +84,7 @@ let's say the class `my_class` contains the methods `cbk_top()` you want to use 
 ```c++
 TLOG( "subscribing to the topic " << LOGSQUARE( TOPIC_TOP ) << "..." );
 ros::Subscriber tsub_top = nh.subscribe( TOPIC_TOP, Q_SZ_TOP, &my_class::cbk_top, &my_class );
-sub_top = &tsup_top;
+sub_top = &tsub_top;
 TLOG( "subscribing to the topic " << LOGSQUARE( TOPIC_TOP ) << "... OK" );
 ```
 
