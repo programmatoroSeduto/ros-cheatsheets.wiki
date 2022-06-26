@@ -118,7 +118,7 @@ The function prototype is the same.
 
 ```
 
-# ROS1 C++ Parameter Server
+# 💾 ROS1 C++ Parameter Server
 
 ## Load data in the parameter server
 
