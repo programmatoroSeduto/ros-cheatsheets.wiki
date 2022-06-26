@@ -292,6 +292,9 @@ for Action Client:
 
 // define for the action service
 #define ACTION_ACT "act"
+#define TIMEOUT_ACT 5
+#define TIMEOUT_WAIT_ACT 0.1
+#define RES_ACT (actcl_act->getResult( ))
 ```
 
 ## How to Implement a Action Service
@@ -463,14 +466,114 @@ TLOG( "opening action " << LOGSQUARE( ACTION_ACT ) << " ... OK!" );
 
 ## Open up a Action Client
 
-```c++
+🔗 here's a good [example of client implementation](http://wiki.ros.org/actionlib_tutorials/Tutorials/SimpleActionClient) even if a bit limited. 
 
+🔗 see also the [`actionlib::SimpleActionClient` class reference](https://docs.ros.org/en/diamondback/api/actionlib/html/classactionlib_1_1SimpleActionClient.html)
+
+🔗 see [this reference](https://docs.ros.org/en/diamondback/api/actionlib/html/classactionlib_1_1SimpleClientGoalState.html) to understand how to deal with service states. See also [`getState()`](https://docs.ros.org/en/diamondback/api/actionlib/html/classactionlib_1_1SimpleActionClient.html#a6a2baa3674db5ab9b187783371209bd3)
+
+```c++
+// define globally
+actionlib::SimpleActionClient<pkg::act> *actcl_act( );
+
+// in the main function ...
+TLOG( "opening action client " << LOGSQUARE( ACTION_ACT ) << " ... " );
+actionlib::SimpleActionClient<pkg::act> tactcl_act( ACTION_ACT, true );
+if( !tactcl_act.waitForServer( ros::Duration( TIMEOUT_ACT ) ) )
+{
+	TERR( "unable to connect to the action server (timeout " << TIMEOUT_ACT << "s) " 
+		<< "-- action " << LOGSQUARE( ACTION_ACT ) << "\n"
+		<< "\t " << (tactcl_act.isServerConnected( ) ? " it seems not online " : " service online ")  ) << "\n"
+		<< "\t" << "STATUS: " << tactcl_act.getState( ).toString( ) );
+	return 0;
+}
+actcl_act = & tactcl_act;
+TLOG( "opening action client" << LOGSQUARE( ACTION_ACT ) << " ... OK!" );
 ```
 
 ### how to use a Action Client
 
-```c++
+First phase: create the goal and send it to the service. 
 
+```c++
+// declare the goal 
+pkg::actGoal goal;
+
+// fill in the goal
+// goal.field = value;
+
+// send the goal
+actcl_act->sendGoal( goal );
+```
+
+**Simplified waiting**, blocking:
+
+```c++
+if ( !actcl_act->waitForResult( ros::Duration(TIMEOUT_ACT) ) )
+{
+	TERR( "action client for " << LOGSQUARE( ACTION_ACT ) << "TIMEOUT EXPIRED " );
+	actcl_act->cancelAllGoals( );
+
+	// TODO how to deal with it?
+	// ...
+}
+
+// obtain the pointer to the result
+auto res = actcl_act->getResult( );
+// res->field; CONST PTR!
+```
+
+**Manual waiting**, non-blocking:
+
+```c++
+{
+float wtime = 0.0;
+std::string state = "ACTIVE";	
+while( true )
+{
+	// wait and spin
+	(ros::Duration( TIMEOUT_WAIT_ACT )).sleep( );
+	ros::spinOnce( );
+	
+	// TODO other things here ... ?
+	// ...
+	
+	// check the status
+	wtime += TIMEOUT_WAIT_ACT;
+	state = actcl_act.getState( ).toString( );
+	if( state == "SUCCEEDED" )
+	{
+		TLOG( LOGSQUARE( ACTION_ACT ) << " SUCCESS in " << (int) wtime << "s" );
+		
+		// ...
+		
+		break;
+	}
+	else if( state == "PREEMPTED" )
+	{
+		TLOG( LOGSQUARE( ACTION_ACT ) << " CANCELLED!" );
+		break;
+	}
+	else if( wtime > TIMEOUT_ACT )
+	{
+		TLOG( LOGSQUARE( ACTION_ACT ) << "unable to complete the action in time; cancelling ..." );
+		actcl_act->cancelAllGoals( );
+		break;
+	}
+}
+}
+
+// obtain the pointer to the result
+auto res = actcl_act->getResult( );
+// res->field; CONST PTR!
+```
+
+### cancel a goal
+
+very simple: just use
+
+```c++
+actcl_act->cancelAllGoals( );
 ```
 
 # 💾 ROS1 C++ Parameter Server
