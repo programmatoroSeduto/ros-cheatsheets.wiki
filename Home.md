@@ -15,7 +15,7 @@ Here's the roadmap of the project. The aim is to collect here a clear and quick 
 - [ ] ROS1 setup and Docker setup
 - [x] *ROS1 launch*
 - [ ] ROS1 workflow
-- [ ] ROS1 C++ roscpp
+- [ ] 🔁 ROS1 C++ roscpp
 - [ ] ROS1 Python rospy
 - [ ] ROS1 catkin_make and CMake files, how to add libraries and dependencies, common dependencies
 - [ ] ROS1 bash scripting and ROS specific commands (at least the most useful ones)
