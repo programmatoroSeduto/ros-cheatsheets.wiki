@@ -527,7 +527,7 @@ auto res = actcl_act->getResult( );
 // res->field; CONST PTR!
 ```
 
-**Manual waiting**, non-blocking:
+**Manual waiting**, non-blocking and appliable in a single-thread context (but choosing a small timeout):
 
 ```c++
 {
