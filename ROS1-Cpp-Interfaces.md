@@ -508,6 +508,10 @@ actcl_act->sendGoal( goal );
 
 **Simplified waiting**, blocking:
 
+⚠️ This pattern cannot be used when the node also implements some topic or services, since the `waitForResults( )` is completely blocking: it makes the entire process to sleep! 
+
+☝️ Look at [this page](https://roboticsbackend.com/ros-asyncspinner-example/) about [`asyncSpin()`](http://docs.ros.org/en/api/roscpp/html/classros_1_1AsyncSpinner.html). Using this kind of spinner allows to use this kind of waiting without blocking other interfaces implemented in the same node, if any. 
+
 ```c++
 if ( !actcl_act->waitForResult( ros::Duration(TIMEOUT_ACT) ) )
 {
