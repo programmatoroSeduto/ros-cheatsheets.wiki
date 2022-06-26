@@ -248,13 +248,226 @@ if( !ros::service::call( SERVICE_SERV, sm ) )
 
 # ⚙️ ROS1 C++ Actions
 
-## Open a Action Service
+☝️ here we're using `simpleActionClient`, meaning that a node can implement as many actions as it wants, but running only one instance per action. see [this post](https://answers.ros.org/question/9776/action-server-with-more-than-one-action/) for further information. 
+
+## Globals
+
+for Action Service:
+
+```c++
+#include <actionlib/server/simple_action_server.h>
+#include <string>
+
+// include the message 'act' from inside the package 'pkg'
+#include <pkg/actAction.h>
+// it defines 4 types of messages
+//    pkg::actAction
+//    pkg::actGoal
+//    pkg::actResult
+//    pkg::actFeedback
+// plus...
+//    pkg::act
+
+// define for the action service
+#define ACTION_ACT "act"
+#define RATE_ACT 5
+```
+
+for Action Client:
+
+```c++
+#include "actionlib/client/simple_action_client.h"
+#include "actionlib/client/terminal_state.h"
+#include <string>
+
+// include the message 'act' from inside the package 'pkg'
+#include <pkg/actAction.h>
+// it defines 4 types of messages
+//    pkg::actAction
+//    pkg::actGoal
+//    pkg::actResult
+//    pkg::actFeedback
+// plus...
+//    pkg::act
+
+// define for the action service
+#define ACTION_ACT "act"
+```
+
+## How to Implement a Action Service
+
+🔗 more info inside [the official Wiki](http://wiki.ros.org/actionlib_tutorials/Tutorials/SimpleActionServer%28ExecuteCallbackMethod%29)
+
+🔗 the implementation includes also the time spent in working on the goal. See [time in ROS](http://wiki.ros.org/roscpp/Overview/Time) to know more about it. 
+
+🔗 if you want to manage multiple requests in parallel on the same action server, see [the actionlib class reference](http://docs.ros.org/en/jade/api/actionlib/html/classactionlib_1_1SimpleActionClient.html)
+
+Here's a customizable implementation of a action server. `act` is the name of the implemented action. Remember to adapt the names to your application!
+
+```c++
+class actclass_act
+{
+protected:
+	
+	// the nodeHandle
+	ros::NodeHandle nh;
+	
+	// the action service handle
+	actionlib::SimpleActionServer<pkg::act> as;
+	
+	// the service name
+	std::string action_name;
+	
+	// last sent feedback
+	pkg::actFeedback feedback;
+	
+	// last sent result
+	pkg::actResult result;
+	
+	// starting time for the action
+	ros::Time t_start = ros::Time::now( );
+	
+	// action end time
+	ros::Time t_end = ros::Time::now( );
+	
+	// time spent for the previously completed action
+	ros::Duration t( 0 );
+	
+public:
+	
+	// action class constructor
+	actclass_act( std::string aname = ACTION_ACT ) :
+		as( nh, aname, boost::bind(&actclass_act::cbk_act, this, _1), false ),
+		action_name( aname )
+	{
+		// ...
+		
+		as.start( );
+	}
+	
+	// destructor
+	~actclass_act( void )
+	{
+		// ...
+	}
+	
+	// TODO action implementation
+	void cbk_act( const pkg::act::ConstPtr& goal )
+	{
+		TLOG( "action " << LOGSQUARE( ACTION_ACT ) << " START" );
+		// this->print_goal( goal );
+		
+		bool success = false;
+		ros::Rate r( RATE_ACT );
+		
+		// TODO to set a known initial state before executing the main loop
+		// this->reset_class( );
+		
+		this->t_start = ros::Time::now( );
+		while( true )
+		{
+			// check first for preemption
+			if ( as.isPreemptRequested( ) || !ros::ok( ) )
+			{
+				TLOG( "[" << LOGSQUARE( ACTION_ACT ) << "] CANCELLED " );
+				as.setPreempted( );
+				success = false;
+				break;
+			}
+			
+			// TODO working on the message ...
+			// ...
+			
+			// TODO fill in the feedback
+			// this->feedback.field = value;
+			as.publishFeedback( this->feedback );
+			
+			// sleep until the next cycle
+			r.sleep( );
+		}
+		this->t_end   = ros::Time::now( );
+		this->t = this->t_end - this->t_start;
+		
+		if( success )
+		{
+			TLOG( "[" << LOGSQUARE( ACTION_ACT ) << "] SUCCESS " 
+				<< "(in " << this->t.toSec( ) << "s)" );
+			
+			// TODO fill in the result
+			// this->result.field = value;
+			
+			as.setSucceed( this->result );
+		}
+		else
+		{
+			// TODO what to do in case of failure? 
+			// TLOG( "[" << LOGSQUARE( ACTION_ACT ) << "] FAILED " << "(in " << this->t.toSec( ) << "s)" );
+		}
+	}
+
+private:
+
+	// TODO other class data ...
+	// ...
+	
+	// TODO print the message
+	void print_goal( const pkg::act::ConstPtr& goal )
+	{
+		/*
+		TLOG( "[" << LOGSQUARE( ACTION_ACT ) << "] Received goal: \n" 
+			<< "\t" << goal.field << " \n"
+		);
+		*/
+	}
+	
+	// TODO print the result
+	void print_result( const pkg::actResult& res )
+	{
+		/*
+		TLOG( "[" << LOGSQUARE( ACTION_ACT ) << "] Sending result: \n" 
+			<< "\t" << res.field << " \n"
+		);
+		*/
+	}
+	
+	// TODO set a known state before starting the loop
+	void reset_class( )
+	{
+		// empty the class messages
+		this->feedback = pkg::actFeedback( );
+		this->result = pkg::actResult( );
+		
+		// reset the timer
+		this->t_start = ros::Time::now(  );
+		this->t_end   = ros::Time::now(  );
+		this->t       = ros::Duration( 0 );
+		
+		// TODO other operations before starting
+		// ... 
+	}
+}
+```
+
+### Create a action server
+
+```c++
+// define globally
+actclass_act *act_act;
+
+// then, in main function ...
+TLOG( "opening action " << LOGSQUARE( ACTION_ACT ) << " ... " );
+actclass_act tact_act( ACTION_ACT );
+act_act = &tact_act;
+TLOG( "opening action " << LOGSQUARE( ACTION_ACT ) << " ... OK!" );
+```
+
+## Open up a Action Client
 
 ```c++
 
 ```
 
-## open a Action Client
+### how to use a Action Client
 
 ```c++
 
