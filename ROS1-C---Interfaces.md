@@ -79,6 +79,8 @@ TLOG( "subscribing to the topic " << LOGSQUARE( TOPIC_TOP ) << "... OK" );
 
 ### Open a subscriber with the callback in a class
 
+☝️ The method must be public. 
+
 let's say the class `my_class` contains the methods `cbk_top()` you want to use as callback. The syntax changes a bit:
 
 ```c++
@@ -92,16 +94,152 @@ The function prototype is the same.
 
 # 🎰 ROS1 C++ services
 
+## Global definitions
+
+```c++
+// import the message type (pkg::srv , pkg::srv::Request , pkg::srv::Response)
+#include <pkg::srv.h>
+
+// global definitions
+#define SERVICE_SERV "/serv"
+```
+
 ## open a service
 
 ```c++
+// define globally a pointer to the service
+ros::ServiceServer *srv_serv;
+pkg::srv last_srv;
+
+// prototype of the callback
+bool cbk_serv( pkg::srv::Request& req, pkg::srv::Response& res )
+{
+	// save the request
+	last_srv.request = req;
+	
+	// elaborate the response
+	// res.field = value;
+	
+	// ...
+	
+	// save the response
+	last_srv.response = res;
+	
+	return true;
+}
+
+// within the main function
+OUTLOG( "Advertising service " << LOGSQUARE( SERVICE_SERV  ) << "..." );
+ros::ServiceServer tsrv_serv = nh.advertiseService( SERVICE_SERV, cbk_serv );
+srv_serv = &tsrv_serv;
+OUTLOG( "Advertising service " << LOGSQUARE( SERVICE_SERV ) << "... OK" );
+```
+
+### Open up a service using a class method as callback
+
+☝️ The method must be public. 
+
+not so different. `my_class` containts the method `cbk_serv` I want to use as callback. Instanciate the class, then open the service:
+
+```c++
+// within the main function
+OUTLOG( "Advertising service " << LOGSQUARE( SERVICE_SERV  ) << "..." );
+ros::ServiceServer tsrv_serv = nh.advertiseService( SERVICE_SERV, &my_class::cbk_serv, &my_class );
+srv_serv = &tsrv_serv;
+OUTLOG( "Advertising service " << LOGSQUARE( SERVICE_SERV ) << "... OK" );
+```
+
+## open up a client
+
+```c++
+// define also this
+#define TIMEOUT_SERV 5 //seconds
+
+// client definition
+ros::ServiceClient *cl_serv;
+
+// main function
+TLOG( "Opening client " << LOGSQUARE( SERVICE_SERV ) << "..." );
+ros::ServiceClient tcl_serv = nh.serviceClient<pkg::srv>( SERVICE_SERV );
+if( !tcl_serv.waitForExistence( ros::Duration( TIMEOUT_SERV ) ) )
+{
+	TERR( "unable to contact the server - timeout expired (" << TIMEOUT_SERV << "s) " );
+	return 0;
+}
+cl_serv = &tcl_serv;
+TLOG( "Opening client " << LOGSQUARE( SERVICE_SERV ) << "... OK" );
+```
+
+### Use a client
+
+ROS1 clients are always blocking, unless you don't create a thread in charge of managing the request. 
+
+```c++
+// service message (we're going to fill in the request only)
+pkg::srv sm;
+
+// populate the request
+// sm.request.field = value;
+
+// call the service (blocking)
+if( !cl_serv->call( sm ) ) 
+{ 
+	TERR( "unable to make a service request -- failed calling service " 
+		<< LOGSQUARE( SERVICE_SERV ) 
+		<< (!cl.exists( ) ? " -- it seems not opened" : "") );
+	return 0;
+}
+
+// use the response
+// sm.response.field
+```
+
+### client using bare callings
+
+🔗 see [`ros::service` Namespace reference](http://docs.ros.org/en/noetic/api/roscpp/html/namespaceros_1_1service.html)
+
+This style allows to not create a handle for dealing with the service. Here are two ways to check if a service exists:
+
+```c++
+// === FIRST METHOD -- NON BLOCKING === //
+
+// check if a service exists (non-blocking)
+ros::service::exists( SERVICE_SERV )
+{
+    // the service exists... do whatever you want inside here
+}
+
+// === SECOND METHOD -- BLOCKING === //
+
+// wait for the existence of a service (blocking, at least for a given time)
+if( !ros::service::waitForExistence( SERVICE_SERV, ros::Duration( TIMEOUT_SERV ) ) )
+{
+	TERR( "unable to contact the server - timeout expired (" << TIMEOUT_SERV << "s) " );
+	return 0;
+}
 
 ```
 
-## open a client
+And here is how to call the service using bare calling style:
 
 ```c++
+// service message (we're going to fill in the request only)
+pkg::srv sm;
 
+// populate the request
+// sm.request.field = value;
+
+// call the service (blocking)
+if( !ros::service::call( SERVICE_SERV, sm ) ) 
+{ 
+	TERR( "unable to make a service request -- failed calling service " 
+		<< LOGSQUARE( SERVICE_SERV ) 
+		<< (!ros::service::exists( SERVICE_SERV )) ? " -- it seems not opened" : "") );
+	return 0;
+}
+
+// use the response
+// sm.response.field
 ```
 
 # ⚙️ ROS1 C++ Actions
