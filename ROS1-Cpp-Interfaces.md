@@ -512,6 +512,8 @@ actcl_act->sendGoal( goal );
 
 ☝️ Look at [this page](https://roboticsbackend.com/ros-asyncspinner-example/) about [`asyncSpin()`](http://docs.ros.org/en/api/roscpp/html/classros_1_1AsyncSpinner.html). Using this kind of spinner allows to use this kind of waiting without blocking other interfaces implemented in the same node, if any. 
 
+🔗 see also [the `ros::CallbackQueueInterface` Class](http://docs.ros.org/en/api/roscpp/html/classros_1_1CallbackQueue.html)
+
 ```c++
 if ( !actcl_act->waitForResult( ros::Duration(TIMEOUT_ACT) ) )
 {
