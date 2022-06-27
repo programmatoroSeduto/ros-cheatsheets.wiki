@@ -472,6 +472,8 @@ TLOG( "opening action " << LOGSQUARE( ACTION_ACT ) << " ... OK!" );
 
 🔗 see [this reference](https://docs.ros.org/en/diamondback/api/actionlib/html/classactionlib_1_1SimpleClientGoalState.html) to understand how to deal with service states. See also [`getState()`](https://docs.ros.org/en/diamondback/api/actionlib/html/classactionlib_1_1SimpleActionClient.html#a6a2baa3674db5ab9b187783371209bd3)
 
+🔗 see [this post](https://get-help.robotigniteacademy.com/t/ros-action-client-with-feedback-using-classes/7625/3), which discusses a class implementation of the Action Client. Interesting also for showing another way to pass the goal to the service. 
+
 ```c++
 // define globally
 actionlib::SimpleActionClient<pkg::act> *actcl_act( );
