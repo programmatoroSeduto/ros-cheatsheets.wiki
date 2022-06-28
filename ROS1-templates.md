@@ -12,7 +12,7 @@ If you have to quickly set up a node, and you don't want to waste your time in w
 - the functionalities should be implemented in a separated library, *and not in the node itself* unless the node hasn't a very peculiar role in the project
 - in each package, there should be at least two levels of implemetetion: the one of the nodes (the uppermost part of the package, implementint topics, services and actions), and the one of the libraries ("low level" implementation of the functionalities beneath the interfaces)
 
-# ROSCPP node blueprint
+# 💻 ROSCPP node blueprint
 
 ☝️ remember to replace `???` with the names you want to use for your implementation. 
 
@@ -188,7 +188,7 @@ int main( int argc, char* argv[] )
 
 ```
 
-# ROSPY class-node blueprint
+# 🐍 ROSPY class-node blueprint
 
 ```python
 
