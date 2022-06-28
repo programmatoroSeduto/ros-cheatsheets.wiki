@@ -24,6 +24,11 @@ TDEV  = lambda m : rospy.logdebug( OUTLABEL + "ERROR" + str( m ) ) if DEV_MODE
 
 ⚠️ work in progress ⚠️ 
 
+**Naming Conventions for nodes:**
+
+- `NODE_NAME = "???"`
+- `classnode_???`
+
 **Naming Conventions for topics:**
 
 - `TOPIC_???`
