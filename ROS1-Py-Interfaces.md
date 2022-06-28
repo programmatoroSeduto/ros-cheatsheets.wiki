@@ -2,6 +2,8 @@
 
 ⚠️ work in progress ⚠️ 
 
+⚠️ check the tabulation! Sometimes the snippets here contain mixed spaces and tabs. The standard tabulation method I use is *tab*. ⚠️ 
+
 ## Node Header 
 
 We're using the following header here:
@@ -10,7 +12,7 @@ We're using the following header here:
 import rospy
 
 NODE_NAME = ???str???
-DEV_MODE = false
+DEV_MODE = False
 
 LOGSQUARE = lambda mstr : f"[{mstr}] "
 OUTLABEL = LOGSQUARE( NODE_NAME )
@@ -33,6 +35,7 @@ TDEV  = lambda m : rospy.logdebug( OUTLABEL + "ERROR" + str( m ) ) if DEV_MODE
 
 - `TOPIC_???`
 - `Q_SZ_???`
+- `RATE_???` (only for continuous publishers)
 - `pub_???`
 - `sub_???`
 
@@ -56,9 +59,10 @@ from pkg.msg import msgt
 
 TOPIC_TOP = "/top"
 Q_SZ_TOP = 1000
+RATE_TOP = 5
 ```
 
-# Open a Publisher
+## Open a Publisher
 
 Some remarks:
 
@@ -85,6 +89,24 @@ m = tmsg( )
 // m.field = value
 
 pub_top.publish( m );
+```
+
+### Continuous publisher at a given frequency
+
+```PY
+pubrate_top = rospy.Rate( RATE_TOP )
+count_top = 0
+while not rospy.is_shutdown( ):
+    # prepare the messages
+    # m = tmsg( )
+    # m.field = value
+    
+    # publish the message and count 
+    pub_top.publish( m )
+    count_top = count_top + 1
+    
+    # wait until the net cycle
+    pubrate_top.sleep( )
 ```
 
 ## open a subscriber 
