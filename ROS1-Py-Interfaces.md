@@ -98,7 +98,7 @@ pubrate_top = rospy.Rate( RATE_TOP )
 count_top = 0
 while not rospy.is_shutdown( ):
     # prepare the messages
-    # m = tmsg( )
+    # m = msgt( )
     # m.field = value
     
     # publish the message and count 
@@ -115,10 +115,10 @@ while not rospy.is_shutdown( ):
 # define globally
 sub_top = None
 # the last received message
-last_msg_top = tmsg( )
+last_msg_top = msgt( )
 
 # define the callback
-def cbk_top( data ): # data : tmsg ???fields list???
+def cbk_top( data ): # data : msgt ???fields list???
 	global last_msg_top
 	
 	# save the last message
@@ -129,7 +129,7 @@ def cbk_top( data ): # data : tmsg ???fields list???
 # in IF main, define the interface
 TLOG( "Subscribing to the topic " + LOGSQUARE( TOPIC_TOP ) + " ... " )
 rospy.wait_for_message( TOPIC_TOP, tmsg )
-sub_top = rospy.subscriber( TOPIC_TOP, tmsg , queue_size=Q_SZ_TOP )
+sub_top = rospy.subscriber( TOPIC_TOP, msgt , queue_size=Q_SZ_TOP )
 TLOG( "Subscribing to the topic " + LOGSQUARE( TOPIC_TOP ) + " ... OK!" )
 ```
 
