@@ -195,11 +195,24 @@ int main( int argc, char* argv[] )
 import rospy
 
 NODE_NAME = ???
+DEV_MODE = False
+
+LOGSQUARE = lambda mstr : f"[{mstr}] "
+OUTLABEL = LOGSQUARE( NODE_NAME )
+TLOG = lambda m : rospy.loginfo( OUTLABEL + str( m ) )
+TWARN = lambda m : rospy.logwarn( OUTLABEL + "WARNING: " + str( m ) )
+TERR = lambda m : rospy.logerr( OUTLABEL + "ERROR" + str( m ) )
+TDEV = lambda m : rospy.logdebug( OUTLABEL + "ERROR" + str( m ) ) if DEV_MODE
 
 
-class ???:
+class classname_???:
     
     def __init__( ):
+        '''Node Constrctor
+        
+        TODO:
+            implement me!
+        '''
         pass
     
     def spin( ):
@@ -208,6 +221,12 @@ class ???:
         TODO:
             implement me!
         '''
+        
+        '''
+        r = rospy.Rate( 5 )
+        while not rospy.is_shutdown():
+            pass
+        '''
         pass
     
     pass # ...
@@ -215,23 +234,22 @@ class ???:
 
 
 def shut_msg( ):
-	rospy.loginfo( f" [{NODE_NAME}] stopping ... " )
+    TLOG( "stopping ... " )
 
 
 
 if __name__ == "__main__":
-	rospy.init_node( NODE_NAME )
-	rospy.on_shutdown( shut_msg )
+    rospy.init_node( NODE_NAME )
+    rospy.on_shutdown( shut_msg )
     
-    rospy.loginfo( f" [{NODE_NAME}] starting ... " )
+    TLOG( "starting ... " )
     
     # TODO define here messages and services ...
 	
-    rospy.loginfo( f" [{NODE_NAME}] ready" )
+    TLOG( "ready" )
     
     # TODO here the main functionality ...
-    
-    ( ???( ) ).spin( )
+    ( classnode_???( ) ).spin( )
 ```
 
 ## a more detailed header
