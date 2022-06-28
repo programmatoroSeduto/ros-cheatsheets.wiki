@@ -194,7 +194,7 @@ int main( int argc, char* argv[] )
 
 import rospy
 
-NODE_NAME = ???
+NODE_NAME = ???str_node_name???
 DEV_MODE = False
 
 LOGSQUARE = lambda mstr : f"[{mstr}] "
@@ -205,9 +205,9 @@ TERR = lambda m : rospy.logerr( OUTLABEL + "ERROR" + str( m ) )
 TDEV = lambda m : rospy.logdebug( OUTLABEL + "ERROR" + str( m ) ) if DEV_MODE
 
 
-class classname_???:
+class classname_???NODE_NAME???:
     
-    def __init__( ):
+    def __init__( self ):
         '''Node Constrctor
         
         TODO:
@@ -215,7 +215,7 @@ class classname_???:
         '''
         pass
     
-    def spin( ):
+    def spin( self ):
         '''The main functionality of the node
         
         TODO:
