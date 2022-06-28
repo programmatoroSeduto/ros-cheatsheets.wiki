@@ -227,11 +227,27 @@ if __name__ == "__main__":
     
     # TODO define here messages and services ...
 	
-	rospy.loginfo( f" [{NODE_NAME}] ready" )
+    rospy.loginfo( f" [{NODE_NAME}] ready" )
     
     # TODO here the main functionality ...
     
     ( ???( ) ).spin( )
+```
+
+## a more detailed header
+
+```py
+import rospy
+
+NODE_NAME = ???str???
+DEV_MODE = false
+
+LOGSQUARE = lambda mstr : f"[{mstr}] "
+OUTLABEL = LOGSQUARE( NODE_NAME )
+TLOG = lambda m : rospy.loginfo( OUTLABEL + str( m ) )
+TWARN = lambda m : rospy.logwarn( OUTLABEL + "WARNING: " + str( m ) )
+TERR = lambda m : rospy.logerr( OUTLABEL + "ERROR" + str( m ) )
+TDEV = lambda m : rospy.logdebug( OUTLABEL + "ERROR" + str( m ) ) if DEV_MODE
 ```
 
 ## ROSPY Simple publisher
