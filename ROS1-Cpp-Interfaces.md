@@ -63,13 +63,13 @@ pub_topic->publish( m );
 ```c++
 // define globally 
 ros::Subscriber *sub_top;
-pkg__msg last_msg; // a copy of the previously received message
+pkg::msg last_msg_top; // a copy of the previously received message
 
 // define the "callback"
 void cbk_top( const pkg::msg::ConstPtr& pm )
 {
 	// save the last message
-	last_msg = pm;
+	last_msg_top = pm;
 	
 	// ...
 }
