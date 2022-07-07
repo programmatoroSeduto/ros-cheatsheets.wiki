@@ -190,8 +190,8 @@ if( !cl_serv->call( sm ) )
 { 
 	TERR( "unable to make a service request -- failed calling service " 
 		<< LOGSQUARE( SERVICE_SERV ) 
-		<< (!cl.exists( ) ? " -- it seems not opened" : "") );
-	return 0;
+		<< (!cl->exists( ) ? " -- it seems not opened" : "") );
+	// return 0;
 }
 
 // use the response
