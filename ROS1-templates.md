@@ -26,12 +26,16 @@ This pattern also contains some macros to speed up the logging on the console. I
 #define NODE_NAME ???
 #define N_LOOPS_PER_SEC 1
 
+#ifndef __DEBUG_MACROS__
+#define __DEBUG_MACROS__
+
 #define LOGSQUARE( str )  "[" << str << "] "
 #define OUTLABEL          LOGSQUARE( NODE_NAME )
 #define TLOG( msg )       ROS_INFO_STREAM( OUTLABEL << msg )
 #define TWARN( msg )      ROS_WARN_STREAM( OUTLABEL << "WARNING: " << msg )
 #define TERR( msg )       ROS_WARN_STREAM( OUTLABEL << "ERROR: " << msg )
 
+#endif
 
 
 void shut_msg( )
@@ -87,11 +91,16 @@ int main( int argc, char* argv[] )
 
 #define NODE_NAME ???
 
+#ifndef __DEBUG_MACROS__
+#define __DEBUG_MACROS__
+
 #define LOGSQUARE( str )  "[" << str << "] "
 #define OUTLABEL          LOGSQUARE( NODE_NAME )
 #define TLOG( msg )       ROS_INFO_STREAM( OUTLABEL << msg )
 #define TWARN( msg )      ROS_WARN_STREAM( OUTLABEL << "WARNING: " << msg )
 #define TERR( msg )       ROS_WARN_STREAM( OUTLABEL << "ERROR: " << msg )
+
+#endif
 
 
 // TODO node name!
