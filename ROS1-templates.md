@@ -86,13 +86,10 @@ int main( int argc, char* argv[] )
 
 ```cpp
 
-#include "ros/ros.h"
-#include <signal.h>
-
 #define NODE_NAME ???
 
 #ifndef __DEBUG_MACROS__
-#define __DEBUG_MACROS__
+	#define __DEBUG_MACROS__
 
 #define LOGSQUARE( str )  "[" << str << "] "
 #define OUTLABEL          LOGSQUARE( NODE_NAME )
@@ -101,6 +98,12 @@ int main( int argc, char* argv[] )
 #define TERR( msg )       ROS_WARN_STREAM( OUTLABEL << "ERROR: " << msg )
 
 #endif
+
+#include "ros/ros.h"
+
+#include <string>
+#include <map>
+#include <signal.h>
 
 
 // TODO node name!
@@ -144,10 +147,10 @@ private:
     ros::NodeHandle nh;
 	
 	// ...
-}
+};
 
 
-void shut_msg( )
+void shut_msg( int sig )
 {
 	TLOG( "stopping... " );
 	ros::shutdown( );
@@ -158,7 +161,8 @@ int main( int argc, char* argv[] )
 {
 	ros::init( argc, argv, NODE_NAME, ros::init_options::NoSigintHandler );
 	signal( SIGINT, shut_msg );
-	// ros::NodeHandle nh;
+	
+	ros::NodeHandle nh;
 	
 	TLOG( "starting ... " );
 	
