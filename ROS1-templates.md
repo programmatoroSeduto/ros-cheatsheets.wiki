@@ -177,6 +177,37 @@ int main( int argc, char* argv[] )
 }
 ```
 
+## main with AsyncSpin
+
+```cpp
+void shut_msg( int sig )
+{
+	TLOG( "stopping... " );
+	ros::shutdown( );
+}
+
+
+int main( int argc, char* argv[] )
+{
+	ros::init( argc, argv, NODE_NAME, ros::init_options::NoSigintHandler );
+	signal( SIGINT, shut_msg );
+	ros::AsyncSpinner spinner( 4 );
+	spinner.start( );
+	ros::NodeHandle nh;
+	
+	TLOG( "starting ... " );
+	
+	// TODO define here services and topics ...
+	
+	TLOG( "ready" );
+	
+	// TODO the functionality of the node ... 
+	( ???( ) ).spin( ); // call ros::waitForShutdown( ) ?
+	
+	return 0;
+}
+```
+
 ## ROSCPP Simple publisher
 
 ```cpp
