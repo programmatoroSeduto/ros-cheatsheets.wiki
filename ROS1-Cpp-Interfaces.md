@@ -96,6 +96,12 @@ TLOG( "subscribing to the topic " << LOGSQUARE( TOPIC_TOP ) << "... OK" );
 
 The function prototype is the same. 
 
+### Dynamic subscribers -- close a subscriber
+
+Sometimes it is needed to read just one message from the topic and stop reading. One solution could be to set a boolean, but this resembles a lot the busy waiting, which is a waste of computational resources. A better solution is to close the topic after a number of messages using `sub_???.shutdown()`. 
+
+- see [this post on StackOverflow](https://stackoverflow.com/questions/17066839/unsubscribe-from-a-topic-and-subscribe-from-a-new-one-runtime-c-ros#:~:text=If%20you%20want%20to%20be,to%20unsubscribe%20from%20a%20topic.&text=If%20you%20want%20to%20be%20able%20to%20change%20this%20subscriber,subscriber%20and%20node%20handler%20globally.)
+
 # 🎰 ROS1 C++ services
 
 ## Global definitions
